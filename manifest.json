@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ZERP Connect",
+  "version": "1.0",
+  "description": "Displays ERPNext lead status inside Zoho Mail.",
+  "icons": {
+    "16": "images/icons.png",
+    "48": "images/icons.png",
+    "128": "images/icons.png"
+  },
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://mail.zoho.com/*",
+    "https://core.excitor.tech/*",
+    "https://sheet.zoho.com/*",
+    "https://www.zohoapis.in/*",
+    "https://www.zohoapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.zoho.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "ERPNext Lead Status"
+  }
+}
